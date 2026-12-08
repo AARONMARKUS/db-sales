@@ -55,7 +55,7 @@ app.get('/', async (c) => {
         </form>
       </td>    </tr>
   `).join('')
-    // (7) the total query goes here
+  const [totals] = await sql`SELECT COALESCE(SUM(amount), 0)::numeric(12,2) AS total FROM sales`  
   return c.html(layout(`
     <form method="post" action="/add">
       <input type="date" name="sale_date" required />
@@ -67,8 +67,7 @@ app.get('/', async (c) => {
       <tr><th>date</th><th>amount</th><th></th></tr>
       ${trs}
     </table>
-        <!-- (7) the Total sales line goes here -->
-  `))
+    <p><strong>Total sales: $${totals.total}</strong></p>  `))
 })
 // (8) the add route goes here
 // (9) the delete route goes here
